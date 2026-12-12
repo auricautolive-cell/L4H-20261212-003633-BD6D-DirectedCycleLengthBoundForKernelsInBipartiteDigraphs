@@ -24,6 +24,30 @@
           "value": "本题考察有向圈长度何时能保证所有无源二部有向图具有给定半径的小核。在题设范围内，这一保证恰在半径为奇数时成立。"
         }
       },
+      "review": {
+        "boundary_cases": "The endpoint radius two, opposite arcs, directed cycles of length two and one-vertex paths of length zero are all included. Positive order keeps the maximum defined under the source-free hypothesis.",
+        "correspondence": {
+          "conclusion": "For every such radius and graph the positive proposition asks for a kernel of size at most the graph order multiplied by the maximum ratio of the ceiling quotient to the corresponding cycle length.",
+          "correspondence": "The Lean statement witnesses a realized maximizing length and uses natural division to compute the ceiling. Its two product comparisons preserve the original inequalities because all cycle lengths are positive.",
+          "definitions": "The frozen text and Lean represent the finite loopless digraph by ordered adjacency, bipartiteness by a two-coloring, and a kernel by independence and outward directed path coverage.",
+          "hypotheses": "The radius is at least two. The digraph has positive finite order, admits a bipartition and has an incoming arc at every vertex.",
+          "reviewer": "site-review-VRR0a9GOwE7yscGh11dsAHvmL1hfUs7OIOe7srEGg7Q",
+          "scope": "The proposition is the explicit bipartite restriction of the first question with the full radius range. Proposition Four dot One supplies the same-paper written refutation, and Theorem One dot Eight establishes the odd-radius subcase.",
+          "source_statement": "Page one gives Question One dot One and its cycle-length formula. The paragraph following Question One dot Five on page two explicitly asks for its restriction to bipartite digraphs."
+        },
+        "dependencies": "The target imports Mathlib for finite indexing, injectivity and arithmetic. The source correspondence uses the introduction, the graph conventions in Section Two and the proof in Section Four.",
+        "domains": "The integer radius range is represented by natural numbers, and all nonempty finite vertex sets are represented up to relabeling by finite index types.",
+        "evidence": {
+          "audit_sha256": "ea087e7244a07081b9fe8b9edc05ab9cd36e115d20c7184ee4c3c80065bc8e04",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0dd76fc6d5ab2966c3303174612fd7cf25565cebe6cfe7611f5fe88f58cffd61"
+        },
+        "nonvacuity": "The directed two-cycle satisfies the graph hypotheses. In any admissible graph a predecessor repetition gives a cycle, and only finitely many lengths can be realized.",
+        "preparer": "site-publication-9e3703809156cf1b4f6b8254f875f0f539eb592a",
+        "reviewer": "site-review-VRR0a9GOwE7yscGh11dsAHvmL1hfUs7OIOe7srEGg7Q",
+        "source_sha256": "1436748bfdaaf72e7a986ab09930bd3e7eaa28a3961360e799b61a7bf86a2091",
+        "target_digest": "9ace69e2c8c37017dd0f1544a7e2419b773e619dbbfb982692511987f51ad9e3"
+      },
       "source": {
         "authors": [
           "Irena Penev",
@@ -36,7 +60,7 @@
         "revision": "9e3703809156cf1b4f6b8254f875f0f539eb592a",
         "sha256": "1436748bfdaaf72e7a986ab09930bd3e7eaa28a3961360e799b61a7bf86a2091"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9ace69e2c8c37017dd0f1544a7e2419b773e619dbbfb982692511987f51ad9e3"
     }
   }
