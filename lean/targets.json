@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-003633-BD6D-DirectedCycleLengthBoundForKernelsInBipartiteDigraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For every integer $q\\ge 2$ and every finite nonempty source-free bipartite digraph $D$, does there exist a $q$-kernel $Q$ of $D$ satisfying\n\n$$\n|Q| \\le |V(D)|\\,\\max_{\\ell\\in L(D)} \\frac{\\left\\lceil \\ell/(q+1)\\right\\rceil}{\\ell}.\n$$",
+          "title": "The directed cycle length bound for q-kernels in bipartite digraphs",
+          "value": "The question asks when directed cycle lengths guarantee a small kernel of a given radius in every source-free bipartite digraph. The guarantee holds exactly for odd radii in the stated range."
+        },
+        "zh": {
+          "statement": "对每个整数 $q\\ge 2$ 和每个有限非空的无源二部有向图 $D$，是否存在 $D$ 的一个 $q$-核 $Q$，满足\n\n$$\n|Q| \\le |V(D)|\\,\\max_{\\ell\\in L(D)} \\frac{\\left\\lceil \\ell/(q+1)\\right\\rceil}{\\ell}.\n$$",
+          "title": "二部有向图中由有向圈长度决定的 q-核上界",
+          "value": "本题考察有向圈长度何时能保证所有无源二部有向图具有给定半径的小核。在题设范围内，这一保证恰在半径为奇数时成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Irena Penev",
+          "Maya Stein",
+          "Ana Trujillo-Negrete"
+        ],
+        "locator": "Section One, page two, the bipartite restriction of Question One dot One. Proposition Four dot One and its proof in Section Four, pages six and seven, give a counterexample to the universal claim.",
+        "path": "README.md",
+        "prior_credit": "S. Spiro posed the unrestricted question. Irena Penev, Maya Stein, and Ana Trujillo-Negrete posed the bipartite restriction and refuted its universal claim in the same version. Proposition Four dot One gives a counterexample for each even radius starting at two. Theorem One dot Eight establishes the bound for each odd radius starting at three.",
+        "revision": "9e3703809156cf1b4f6b8254f875f0f539eb592a",
+        "sha256": "1436748bfdaaf72e7a986ab09930bd3e7eaa28a3961360e799b61a7bf86a2091"
+      },
+      "state": "preparing",
+      "target_digest": "9ace69e2c8c37017dd0f1544a7e2419b773e619dbbfb982692511987f51ad9e3"
+    }
+  }
 }
