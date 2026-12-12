@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $q\\ge 2$ and every finite nonempty source-free bipartite digraph $D$",
+      "id": "graph-and-radius",
+      "lean_fragment": "  ∀ (q n : ℕ), 2 ≤ q → 0 < n →\n    ∀ (arc : Fin n → Fin n → Prop),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The digraph $D$ has no loops and has at most one arc for each ordered pair of distinct vertices. Both opposite arcs may occur.",
+      "id": "ordered-arcs",
+      "lean_fragment": "    ∀ (arc : Fin n → Fin n → Prop),\n      (∀ v, ¬ arc v v) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Source-free means that every vertex has an incoming arc.",
+      "id": "incoming-arcs",
+      "lean_fragment": "      (∀ v, ∃ u, arc u v) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Bipartite means that the underlying undirected graph admits a bipartition.",
+      "id": "bipartition",
+      "lean_fragment": "      (∃ color : Fin n → Bool, ∀ u v, arc u v → color u ≠ color v) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The set $L(D)$ consists of the lengths of all directed cycles in $D$. Cycles have distinct vertices before the return to the start and may have length two.",
+      "id": "directed-cycle-spectrum",
+      "lean_fragment": "      let isCycleLength : ℕ → Prop := fun length =>\n        2 ≤ length ∧\n          ∃ cycle : Fin length → Fin n, Function.Injective cycle ∧\n            ∀ i : Fin length,\n              arc (cycle i)\n                (cycle ⟨(i.val + 1) % length, Nat.mod_lt _ (Nat.zero_lt_of_lt i.isLt)⟩)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Independence excludes an arc in either direction between any two members of $Q$.",
+      "id": "kernel-independence",
+      "lean_fragment": "        ∃ Q : Finset (Fin n),\n          (∀ u ∈ Q, ∀ v ∈ Q, ¬ arc u v) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A $q$-kernel is an independent set $Q$ of vertices such that each vertex of $D$ can be reached from a vertex of $Q$ along a directed path of at most $q$ arcs. Paths of length zero are allowed.",
+      "id": "kernel-outward-coverage",
+      "lean_fragment": "          (∀ v, ∃ u ∈ Q, ∃ k : ℕ, k ≤ q ∧\n            ∃ path : Fin (k + 1) → Fin n,\n              Function.Injective path ∧\n              path ⟨0, Nat.succ_pos k⟩ = u ∧\n              path (Fin.last k) = v ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n|Q| \\le |V(D)|\\,\\max_{\\ell\\in L(D)} \\frac{\\left\\lceil \\ell/(q+1)\\right\\rceil}{\\ell}.\n$$",
+      "id": "maximum-and-size-bound",
+      "lean_fragment": "      let ceilingQuotient : ℕ → ℕ := fun length => (length + q) / (q + 1)\n      ∃ maxLength : ℕ, isCycleLength maxLength ∧\n        (∀ length, isCycleLength length →\n          ceilingQuotient length * maxLength ≤ ceilingQuotient maxLength * length) ∧\n        ∃ Q : Finset (Fin n),\n          (∀ u ∈ Q, ∀ v ∈ Q, ¬ arc u v) ∧\n          (∀ v, ∃ u ∈ Q, ∃ k : ℕ, k ≤ q ∧\n            ∃ path : Fin (k + 1) → Fin n,\n              Function.Injective path ∧\n              path ⟨0, Nat.succ_pos k⟩ = u ∧\n              path (Fin.last k) = v ∧\n              ∀ i : Fin k, arc (path i.castSucc) (path i.succ)) ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-9e3703809156cf1b4f6b8254f875f0f539eb592a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes the bipartite question using finite vertex labels, directed paths and an attained maximum over cycle lengths. The paper gives counterexamples at each even radius in the range and proves the bound at each odd radius in the range.",
+      "credit": "Spiro posed the unrestricted question. Irena Penev, Maya Stein and Ana Trujillo-Negrete explicitly posed the bipartite restriction and gave its even-radius counterexamples and odd-radius theorem in the same paper.",
+      "motivation": "The question asks whether the directed cycle lengths of a source-free bipartite digraph guarantee a small kernel at every radius of at least two.",
+      "statement": "For every integer $q\\ge 2$ and every finite nonempty source-free bipartite digraph $D$, does there exist a $q$-kernel $Q$ of $D$ satisfying\n\n$$\n|Q| \\le |V(D)|\\,\\max_{\\ell\\in L(D)} \\frac{\\left\\lceil \\ell/(q+1)\\right\\rceil}{\\ell}.\n$$",
+      "title": "The directed cycle length bound for q-kernels in bipartite digraphs"
+    },
+    "zh": {
+      "contribution": "冻结命题用有限顶点标号、有向路径以及由实际圈长达到的最大值表达二部图提问。原论文给出题设范围内每个偶数半径的反例，并证明上界对范围内的每个奇数半径成立。",
+      "credit": "斯皮罗提出一般有向图上的问题。伊雷娜·佩内夫、玛雅·施泰因和安娜·特鲁希略-内格雷特明确提出二部图限制，并在同一论文中给出偶数半径反例及奇数半径定理。",
+      "motivation": "本题询问无源二部有向图的有向圈长度，能否在每个至少为二的半径下保证存在满足上界的核。",
+      "statement": "对每个整数 $q\\ge 2$ 和每个有限非空的无源二部有向图 $D$，是否存在 $D$ 的一个 $q$-核 $Q$，满足\n\n$$\n|Q| \\le |V(D)|\\,\\max_{\\ell\\in L(D)} \\frac{\\left\\lceil \\ell/(q+1)\\right\\rceil}{\\ell}.\n$$",
+      "title": "二部有向图中由有向圈长度决定的 q-核上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-003633-BD6D-DirectedCycleLengthBoundForKernelsInBipartiteDigraphs",
+  "review_scope": {
+    "boundary_cases": "The endpoint radius two, opposite arcs, directed cycles of length two and one-vertex paths of length zero are all included. Positive order keeps the maximum defined under the source-free hypothesis.",
+    "correspondence": {
+      "conclusion": "For every such radius and graph the positive proposition asks for a kernel of size at most the graph order multiplied by the maximum ratio of the ceiling quotient to the corresponding cycle length.",
+      "correspondence": "The Lean statement witnesses a realized maximizing length and uses natural division to compute the ceiling. Its two product comparisons preserve the original inequalities because all cycle lengths are positive.",
+      "definitions": "The frozen text and Lean represent the finite loopless digraph by ordered adjacency, bipartiteness by a two-coloring, and a kernel by independence and outward directed path coverage.",
+      "hypotheses": "The radius is at least two. The digraph has positive finite order, admits a bipartition and has an incoming arc at every vertex.",
+      "reviewer": "site-review-VRR0a9GOwE7yscGh11dsAHvmL1hfUs7OIOe7srEGg7Q",
+      "scope": "The proposition is the explicit bipartite restriction of the first question with the full radius range. Proposition Four dot One supplies the same-paper written refutation, and Theorem One dot Eight establishes the odd-radius subcase.",
+      "source_statement": "Page one gives Question One dot One and its cycle-length formula. The paragraph following Question One dot Five on page two explicitly asks for its restriction to bipartite digraphs."
+    },
+    "dependencies": "The target imports Mathlib for finite indexing, injectivity and arithmetic. The source correspondence uses the introduction, the graph conventions in Section Two and the proof in Section Four.",
+    "domains": "The integer radius range is represented by natural numbers, and all nonempty finite vertex sets are represented up to relabeling by finite index types.",
+    "nonvacuity": "The directed two-cycle satisfies the graph hypotheses. In any admissible graph a predecessor repetition gives a cycle, and only finitely many lengths can be realized.",
+    "preparer": "site-publication-9e3703809156cf1b4f6b8254f875f0f539eb592a",
+    "reviewer": "site-review-VRR0a9GOwE7yscGh11dsAHvmL1hfUs7OIOe7srEGg7Q",
+    "source_sha256": "1436748bfdaaf72e7a986ab09930bd3e7eaa28a3961360e799b61a7bf86a2091",
+    "target_digest": "9ace69e2c8c37017dd0f1544a7e2419b773e619dbbfb982692511987f51ad9e3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Irena Penev",
+      "Maya Stein",
+      "Ana Trujillo-Negrete"
+    ],
+    "locator": "Section One, page two, the bipartite restriction of Question One dot One. Proposition Four dot One and its proof in Section Four, pages six and seven, give a counterexample to the universal claim.",
+    "path": "README.md",
+    "prior_credit": "S. Spiro posed the unrestricted question. Irena Penev, Maya Stein, and Ana Trujillo-Negrete posed the bipartite restriction and refuted its universal claim in the same version. Proposition Four dot One gives a counterexample for each even radius starting at two. Theorem One dot Eight establishes the bound for each odd radius starting at three.",
+    "revision": "9e3703809156cf1b4f6b8254f875f0f539eb592a",
+    "sha256": "1436748bfdaaf72e7a986ab09930bd3e7eaa28a3961360e799b61a7bf86a2091"
+  },
+  "source_digest": "1436748bfdaaf72e7a986ab09930bd3e7eaa28a3961360e799b61a7bf86a2091",
+  "sources": {
+    "README.md": {
+      "sha256": "1436748bfdaaf72e7a986ab09930bd3e7eaa28a3961360e799b61a7bf86a2091"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (q n : ℕ), 2 ≤ q → 0 < n →\n    ∀ (arc : Fin n → Fin n → Prop),\n      (∀ v, ¬ arc v v) →\n      (∀ v, ∃ u, arc u v) →\n      (∃ color : Fin n → Bool, ∀ u v, arc u v → color u ≠ color v) →\n      let isCycleLength : ℕ → Prop := fun length =>\n        2 ≤ length ∧\n          ∃ cycle : Fin length → Fin n, Function.Injective cycle ∧\n            ∀ i : Fin length,\n              arc (cycle i)\n                (cycle ⟨(i.val + 1) % length, Nat.mod_lt _ (Nat.zero_lt_of_lt i.isLt)⟩)\n      let ceilingQuotient : ℕ → ℕ := fun length => (length + q) / (q + 1)\n      ∃ maxLength : ℕ, isCycleLength maxLength ∧\n        (∀ length, isCycleLength length →\n          ceilingQuotient length * maxLength ≤ ceilingQuotient maxLength * length) ∧\n        ∃ Q : Finset (Fin n),\n          (∀ u ∈ Q, ∀ v ∈ Q, ¬ arc u v) ∧\n          (∀ v, ∃ u ∈ Q, ∃ k : ℕ, k ≤ q ∧\n            ∃ path : Fin (k + 1) → Fin n,\n              Function.Injective path ∧\n              path ⟨0, Nat.succ_pos k⟩ = u ∧\n              path (Fin.last k) = v ∧\n              ∀ i : Fin k, arc (path i.castSucc) (path i.succ)) ∧\n          Q.card * maxLength ≤ ceilingQuotient maxLength * n\n",
+    "state": "preparing",
+    "target_digest": "9ace69e2c8c37017dd0f1544a7e2419b773e619dbbfb982692511987f51ad9e3"
+  },
+  "target_id": "proposition"
+}

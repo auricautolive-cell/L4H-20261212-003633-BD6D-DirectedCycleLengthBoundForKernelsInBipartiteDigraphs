@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Radius two is included and the empty digraph is excluded so that its empty cycle-length spectrum cannot enter the maximum.",
+      "clause": "graph-and-radius",
+      "conclusion": "The proposition asks for a kernel satisfying the bound for each admissible radius and each admissible graph.",
+      "definitions": "A digraph on a finite nonempty vertex set of cardinality n can be relabeled on Fin n while preserving its arcs and all path and cycle lengths.",
+      "dependencies": "Finite relabeling preserves adjacency, independence, cardinality and the number of arcs in each directed path and cycle.",
+      "hypotheses": "An integer at least two is represented exactly by a natural number at least two, and the positive vertex count excludes the empty graph.",
+      "nonvacuity": "The digraph with two vertices and both opposite arcs is finite, nonempty, bipartite and source-free.",
+      "quantifiers": "The radius and vertex count are universally quantified before the arc relation and all the existential witnesses.",
+      "scope_and_credit": "The radius range comes from Question One dot One on page one, and the bipartite restriction is posed on page two by Penev, Stein and Trujillo-Negrete.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Opposite arcs are permitted between distinct vertices and give the directed cycle of length two in the two-vertex example.",
+      "clause": "ordered-arcs",
+      "conclusion": "The same ordered adjacency is used for incoming arcs, cycle successors, vertex-set independence and directed paths.",
+      "definitions": "A proposition-valued adjacency records one presence or absence for each ordered pair, with separate entries for its reverse.",
+      "dependencies": "The definition of ordered adjacency does not require any choice of orientation of the underlying simple graph.",
+      "hypotheses": "The first implication for the arc relation prohibits self-arcs, as required by the source conventions.",
+      "nonvacuity": "A two-vertex graph with both opposite arcs meets the looplessness, bipartition and source-free requirements together.",
+      "quantifiers": "The relation is chosen universally over ordered pairs, and the no-loop condition is checked for every vertex.",
+      "scope_and_credit": "The digraph and underlying graph conventions come from the three authors in Section Two, page four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Loops are excluded by the preceding hypothesis, so any cycle obtained by tracing predecessors has length at least two.",
+      "clause": "incoming-arcs",
+      "conclusion": "The incoming-arc condition ensures that the spectrum in the size bound is inhabited by a directed cycle.",
+      "definitions": "An arc from u to v witnesses positive indegree of v, using the same direction as the paper.",
+      "dependencies": "Cycle existence here depends on finiteness, positive vertex count and the incoming-arc condition.",
+      "hypotheses": "The hypothesis combines positive indegree with a positive finite vertex count and looplessness.",
+      "nonvacuity": "Starting at a vertex and tracing incoming arcs in the finite digraph yields a repetition and hence a directed cycle.",
+      "quantifiers": "Every vertex must independently admit an incoming neighbor, which can vary with the vertex.",
+      "scope_and_credit": "Section Two defines a source by zero indegree, and the page one footnote observes the resulting nonempty cycle spectrum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A directed cycle of length two crosses the two classes on both of its arcs and satisfies the coloring condition.",
+      "clause": "bipartition",
+      "conclusion": "A two-coloring expresses the restriction on the graph and imposes no requirement that the kernel lie entirely on one side.",
+      "definitions": "The two color preimages are the partition classes. An edge of the underlying graph exists when either ordered arc exists.",
+      "dependencies": "The two-color formulation uses the underlying graph convention in Section Two and the unrestricted arc relation of the target.",
+      "hypotheses": "Different endpoint colors are required for every arc in the ambient digraph, including an arc whose reverse is present.",
+      "nonvacuity": "The two-vertex example admits distinct colors for its two vertices and has incoming arcs at both vertices.",
+      "quantifiers": "For each given relation a Boolean coloring may be chosen so that the condition holds for all arc endpoints.",
+      "scope_and_credit": "This is the restriction posed in the paper on page two for Question One dot One, with graph conventions from page four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The encoding includes opposite-arc cycles of length two and excludes length zero, length one and walks that repeat vertices.",
+      "clause": "directed-cycle-spectrum",
+      "conclusion": "The maximization ranges over every realized directed cycle length, and the witness for the maximum must itself be realized.",
+      "definitions": "The successor index wraps to zero at the final vertex, which gives the closing arc in the same directed cycle.",
+      "dependencies": "Finite injective indexing bounds the spectrum, and positivity of its lengths permits cross multiplication in the maximum clause.",
+      "hypotheses": "The lower bound of two uses looplessness, and the injective indexing ensures no vertex repeats before closure.",
+      "nonvacuity": "The positive finite source-free digraph has a directed cycle, and injectivity bounds any realized length by the vertex count.",
+      "quantifiers": "A length is in the spectrum exactly when there exists an injective indexed sequence of that length satisfying all successor arcs.",
+      "scope_and_credit": "The cycle-length spectrum is defined on page one in the text immediately preceding Question One dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the two tested vertices are equal, the loopless hypothesis supplies the required absence of an arc.",
+      "clause": "kernel-independence",
+      "conclusion": "The same finite set must satisfy independence, directed coverage and the cardinality comparison.",
+      "definitions": "The finite set stores each kernel vertex once. Ordered quantification forbids both directions for two distinct members.",
+      "dependencies": "Independence uses the ambient adjacency, rather than an edge relation from any reduced graph used in a proof.",
+      "hypotheses": "All independence checks use the full arc relation, with the graph assumed loopless.",
+      "nonvacuity": "One vertex of a directed two-cycle is independent and reaches both vertices for every radius at least two.",
+      "quantifiers": "The kernel is existential for the given graph and radius, and all ordered pairs of its members are checked for independence.",
+      "scope_and_credit": "The independence requirement is part of the page one radius-kernel definition used by the original question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A path of length zero has one vertex and no arc constraints, and its endpoint equality permits a kernel vertex to cover itself.",
+      "clause": "kernel-outward-coverage",
+      "conclusion": "The path starts in the kernel and ends at the arbitrary vertex being covered, matching the outward orientation in the paper.",
+      "definitions": "An injective sequence of one more vertex than its number of arcs represents a vertex-simple path, with consecutive forward arcs.",
+      "dependencies": "The typed successor and last indices give every successive arc and the terminal vertex for each finite path.",
+      "hypotheses": "The path has at most the chosen radius in arcs, starts at the selected member, and stays in the same digraph.",
+      "nonvacuity": "A singleton on the directed two-cycle covers its own vertex at distance zero and the other vertex in one arc.",
+      "quantifiers": "For every destination there must exist a member of the kernel, a bounded path length, and an indexed path to that destination.",
+      "scope_and_credit": "The directed coverage definition is on page one, with the arc count and directed distance conventions in Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ties between maximizing lengths are permitted. If the radius plus one divides a cycle length, the ceiling is precisely the exact quotient.",
+      "clause": "maximum-and-size-bound",
+      "conclusion": "The first product inequality says every ratio is at most the chosen ratio. The final inequality bounds the kernel cardinality by the graph order times that ratio.",
+      "definitions": "The quotient of the cycle length plus the radius by the radius plus one under natural division equals the required ceiling.",
+      "dependencies": "The integer reformulation uses the natural ceiling identity and multiplication by positive cycle lengths, preserving the order without rounding the final bound.",
+      "hypotheses": "Each cycle length is at least two and the radius plus one is positive, so the two comparisons have positive denominators.",
+      "nonvacuity": "There are finitely many realized lengths and at least one, so the maximum is always attained independently of the existence of a bounded kernel.",
+      "quantifiers": "For every admissible graph and radius, an actual cycle length realizes the maximum ratio and one kernel must satisfy the resulting bound.",
+      "scope_and_credit": "The bound is inherited from Spiro through Question One dot One. Proposition Four dot One by Penev, Stein and Trujillo-Negrete refutes it for the bipartite restriction at even radii.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0dd76fc6d5ab2966c3303174612fd7cf25565cebe6cfe7611f5fe88f58cffd61",
+  "repository": "lean4human/L4H-20261212-003633-BD6D-DirectedCycleLengthBoundForKernelsInBipartiteDigraphs",
+  "reviewer_operation": "site-review-VRR0a9GOwE7yscGh11dsAHvmL1hfUs7OIOe7srEGg7Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The page two question explicitly restricts Question One dot One from page one to bipartite digraphs. The correspondence covers the full radius and graph quantifiers, ordered loopless arcs, incoming arcs, a bipartition, the nonempty finite cycle-length spectrum, independent outward coverage and the exact cardinality inequality. The positive Lean proposition preserves the yes-or-no direction of the question, and Proposition Four dot One supplies a written refutation.",
+  "source_digest": "1436748bfdaaf72e7a986ab09930bd3e7eaa28a3961360e799b61a7bf86a2091",
+  "target_id": "proposition"
+}
